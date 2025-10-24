@@ -17,7 +17,6 @@ class AudioFocusManager @Inject constructor(
 ) {
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private var focusRequest: AudioFocusRequest? = null
-    private var focusChangeListener: OnAudioFocusChangeListener? = null
     private var onFocusLost: (() -> Unit)? = null
     private var onFocusGained: (() -> Unit)? = null
 
@@ -48,7 +47,6 @@ class AudioFocusManager @Inject constructor(
 
             audioManager.requestAudioFocus(focusRequest!!) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
         } else {
-            // Deprecated path for older APIs (minSdk 24)
             audioManager.requestAudioFocus(
                 listener,
                 AudioManager.STREAM_VOICE_CALL,

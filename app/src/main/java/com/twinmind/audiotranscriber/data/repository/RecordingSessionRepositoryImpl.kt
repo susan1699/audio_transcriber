@@ -17,9 +17,6 @@ class RecordingSessionRepositoryImpl @Inject constructor(
     private val sessionDao: SessionDao
 ) : RecordingSessionRepository {
 
-    // --- Mapper Functions (Kotlin Best Practice: Extension Functions) ---
-
-    // Maps a Domain Model to a Database Entity for storage
     private fun RecordingSession.toEntity(): RecordingSessionEntity {
         return RecordingSessionEntity(
             id = this.id,
@@ -27,14 +24,13 @@ class RecordingSessionRepositoryImpl @Inject constructor(
             startTimeMillis = this.startTimeMillis,
             endTimeMillis = this.endTimeMillis,
             durationMillis = this.durationMillis,
-            sessionStatus = this.status.name, // Convert enum to string
+            sessionStatus = this.status.name,
             isPaused = this.isPaused,
             lastChunkIndex = this.lastChunkIndex,
-                    fullTranscript = this.fullTranscript
+            fullTranscript = this.fullTranscript
         )
     }
 
-    // Maps a Database Entity back to a Domain Model for use by UseCases/UI
     private fun RecordingSessionEntity.toDomain(): RecordingSession {
         return RecordingSession(
             id = this.id,
@@ -42,7 +38,7 @@ class RecordingSessionRepositoryImpl @Inject constructor(
             startTimeMillis = this.startTimeMillis,
             endTimeMillis = this.endTimeMillis,
             durationMillis = this.durationMillis,
-            status = SessionStatus.valueOf(this.sessionStatus), // Convert string back to enum
+            status = SessionStatus.valueOf(this.sessionStatus),
             isPaused = this.isPaused,
             lastChunkIndex = this.lastChunkIndex,
             fullTranscript = this.fullTranscript
@@ -50,10 +46,7 @@ class RecordingSessionRepositoryImpl @Inject constructor(
         )
     }
 
-    // --- Repository Implementation ---
-
     override fun getAllSessions(): Flow<List<RecordingSession>> {
-        // Use Kotlin Flow's map operator to transform the stream of entities to domain models
         return sessionDao.getAllSessions().map { entities ->
             entities.map { it.toDomain() }
         }
@@ -67,10 +60,7 @@ class RecordingSessionRepositoryImpl @Inject constructor(
         sessionDao.updateSession(session.toEntity())
     }
 
-    // NOTE: For brevity, skipping getSessionById and getActiveSession, but they would follow the toDomain pattern.
-
     override suspend fun getSessionById(sessionId: Long): RecordingSession? {
-        // 🔥 FIX: Call the DAO and map the result to the Domain Model.
         return sessionDao.getSessionById(sessionId)?.toDomain()
     }
 
@@ -84,12 +74,10 @@ class RecordingSessionRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getPendingChunks(sessionId: Long): List<AudioChunkEntity> {
-        // Delegates to the DAO (as previously established)
         return sessionDao.getPendingChunks(sessionId)
     }
 
     override suspend fun updateChunk(chunk: AudioChunkEntity) {
-        // Delegates to the DAO (as previously established)
         sessionDao.updateChunk(chunk)
     }
 }
