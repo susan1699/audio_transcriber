@@ -5,7 +5,7 @@ import androidx.room.Room
 import com.twinmind.audiotranscriber.data.local.AppDatabase
 import com.twinmind.audiotranscriber.data.local.SessionDao
 import dagger.Module
-import dagger.Provides // <-- CRITICAL IMPORT
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
@@ -24,8 +24,6 @@ object DatabaseModule {
             "twinmind_db"
         ).build()
     }
-
-    // 🔥 FIX IS HERE: The @Provides annotation tells Hilt how to get SessionDao.
     @Provides
     fun provideSessionDao(appDatabase: AppDatabase): SessionDao {
         return appDatabase.sessionDao()

@@ -1,9 +1,14 @@
 package com.twinmind.audiotranscriber.data.repository
 
 
+import com.twinmind.audiotranscriber.domain.repository.RecordingSessionRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -16,10 +21,8 @@ data class SummaryStreamState(
 
 @Singleton
 class SummaryStreamRepository @Inject constructor() {
-    // Map to hold stream state for potentially multiple sessions (though unlikely for this app)
     private val _streamState = MutableStateFlow(SummaryStreamState(isLoading = false))
     val streamState: StateFlow<SummaryStreamState> = _streamState.asStateFlow()
-
     fun updateSummaryStream(sessionId: Long, chunk: String) {
         _streamState.value = _streamState.value.copy(
             sessionId = sessionId,
@@ -42,6 +45,5 @@ class SummaryStreamRepository @Inject constructor() {
             sessionId = sessionId,
             isLoading = false
         )
-        // Persist final summary to Room DB here
     }
 }

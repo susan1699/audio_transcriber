@@ -8,7 +8,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-// Binds the interface to its implementation for DI
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class AppBindsModule {

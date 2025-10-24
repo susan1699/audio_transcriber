@@ -24,7 +24,6 @@ fun RecordingOverlay(
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(16.dp)
     ) {
-        // Status and Timer
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -51,12 +50,10 @@ fun RecordingOverlay(
 
         Spacer(Modifier.height(16.dp))
 
-        // Control Buttons
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceAround
         ) {
-            // STOP Button (Always visible when a session is active)
             Button(
                 onClick = { recordingViewModel.sendServiceAction(RecordingService.Actions.STOP) },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
@@ -66,14 +63,13 @@ fun RecordingOverlay(
                 Text("Stop")
             }
 
-            // PAUSE / RESUME Button (Requirement: Handle phone call/focus pause)
             val isCurrentlyPaused = recordingState.isPaused
             val icon = if (isCurrentlyPaused) Icons.Default.PlayArrow else Icons.Default.AccountCircle  // pause
             val action = if (isCurrentlyPaused) RecordingService.Actions.RESUME else RecordingService.Actions.PAUSE
 
             Button(
                 onClick = { recordingViewModel.sendServiceAction(action) },
-                enabled = !recordingState.isLowStorage, // Cannot interact if low storage
+                enabled = !recordingState.isLowStorage,
             ) {
                 Icon(icon, contentDescription = if (isCurrentlyPaused) "Resume" else "Pause")
                 Spacer(Modifier.width(8.dp))

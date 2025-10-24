@@ -1,5 +1,11 @@
 package com.twinmind.audiotranscriber
 
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,31 +14,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import com.twinmind.audiotranscriber.presentation.navigation.AppNavHost
-import com.twinmind.audiotranscriber.ui.theme.AudioTranscriberTheme
-import dagger.hilt.android.AndroidEntryPoint
-import android.Manifest
-import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
-import androidx.activity.compose.setContent
 import androidx.core.content.ContextCompat
 import com.twinmind.audiotranscriber.presentation.navigation.AppNavHost
 import com.twinmind.audiotranscriber.recording.NOTIFICATION_CHANNEL_ID
-
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.util.Log
+import com.twinmind.audiotranscriber.ui.theme.AudioTranscriberTheme
+import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    // Define permissions needed at runtime
     private val requiredPermissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         arrayOf(
             Manifest.permission.RECORD_AUDIO,
             Manifest.permission.READ_PHONE_STATE,
-            Manifest.permission.POST_NOTIFICATIONS // Android 13+
+            Manifest.permission.POST_NOTIFICATIONS
         )
     } else {
         arrayOf(
@@ -44,7 +39,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         createNotificationChannel()
-        // Request permissions before setting content
         requestPermissionsIfNecessary()
         enableEdgeToEdge()
         setContent {
@@ -53,13 +47,13 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    // 2. Start the App Navigation
                     AppNavHost()
                 }
             }
         }
 
     }
+
     private fun checkPermissions(): Boolean {
         return requiredPermissions.all {
             ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED

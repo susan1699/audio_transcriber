@@ -8,7 +8,7 @@ import com.twinmind.audiotranscriber.data.local.entities.RecordingSessionEntity
 @Database(
     entities = [RecordingSessionEntity::class, AudioChunkEntity::class],
     version = 1,
-    exportSchema = false // Set to true and keep schema files for production
+    exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun sessionDao(): SessionDao

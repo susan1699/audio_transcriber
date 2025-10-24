@@ -4,21 +4,39 @@ package com.twinmind.audiotranscriber.presentation.dashboard
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.Divider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.twinmind.audiotranscriber.R
 import com.twinmind.audiotranscriber.domain.model.RecordingSession
 import com.twinmind.audiotranscriber.domain.model.SessionStatus
 import com.twinmind.audiotranscriber.presentation.recording.RecordingOverlay
@@ -26,13 +44,13 @@ import com.twinmind.audiotranscriber.presentation.recording.RecordingViewModel
 import com.twinmind.audiotranscriber.recording.RecordingService
 import java.text.SimpleDateFormat
 import java.util.Locale
-import com.twinmind.audiotranscriber.R
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     onNavigateToSummary: (Long) -> Unit,
-    dashboardViewModel: DashboardViewModel = hiltViewModel(), // VM for session list
-    recordingViewModel: RecordingViewModel = hiltViewModel() // VM for recording state
+    dashboardViewModel: DashboardViewModel = hiltViewModel(),
+    recordingViewModel: RecordingViewModel = hiltViewModel()
 ) {
     val sessions by dashboardViewModel.sessions.collectAsState()
     val recordingState by recordingViewModel.uiState.collectAsState()
@@ -51,7 +69,7 @@ fun DashboardScreen(
                             recordingViewModel.sendServiceAction(RecordingService.Actions.START)
                         },
                     shape = RoundedCornerShape(28.dp),
-                    color = Color.White, // Indigo tone similar to screenshot
+                    color = Color.White,
                     tonalElevation = 6.dp,
                     shadowElevation = 10.dp
                 ) {
@@ -83,7 +101,6 @@ fun DashboardScreen(
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding)) {
 
-            // 1. Show the Live Recording Overlay if active
             if (recordingState.isRecording || recordingState.isPaused) {
                 RecordingOverlay(
                     recordingState = recordingState,
@@ -92,7 +109,6 @@ fun DashboardScreen(
                 Divider()
             }
 
-            // 2. Dashboard List
             LazyColumn(contentPadding = PaddingValues(16.dp)) {
                 item {
                     Text("Past Recordings", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 8.dp))
@@ -104,10 +120,6 @@ fun DashboardScreen(
         }
     }
 }
-
-// Placeholder VM - You need to implement this
-// class DashboardViewModel ... (Observes Room for sessions)
-
 @Composable
 fun SessionItem(session: RecordingSession, onNavigateToSummary: (Long) -> Unit) {
     Card(

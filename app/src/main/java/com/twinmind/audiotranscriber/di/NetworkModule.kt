@@ -62,13 +62,12 @@ object NetworkModule {
     }
 }
 
-// Binds the real implementation to the Domain's LLMApi interface
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class ApiBindsModule {
     @Binds
     @Singleton
     abstract fun bindLlmApi(
-        impl: HuggingFaceApiImpl // 🔥 We need to create this wrapper class
+        impl: HuggingFaceApiImpl
     ): LLMApi
 }

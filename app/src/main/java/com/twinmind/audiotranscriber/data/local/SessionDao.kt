@@ -14,11 +14,10 @@ import kotlinx.coroutines.flow.Flow
 interface SessionDao {
     @Query("SELECT * FROM sessions WHERE id = :sessionId")
     suspend fun getSessionById(sessionId: Long): RecordingSessionEntity?
-    // For Dashboard: Get all sessions, ordered by date
+
     @Query("SELECT * FROM sessions ORDER BY startTimeMillis DESC")
     fun getAllSessions(): Flow<List<RecordingSessionEntity>>
 
-    // For Process Death Recovery: Get active session
     @Query("SELECT * FROM sessions WHERE sessionStatus = 'RECORDING' LIMIT 1")
     suspend fun getActiveSession(): RecordingSessionEntity?
 
@@ -35,17 +34,9 @@ interface SessionDao {
     suspend fun getChunksForSession(sessionId: Long): List<AudioChunkEntity>
 
 
-    /**
-     * 🔥 NEW: Fetches chunks that have been saved but not yet transcribed.
-     * Required by ProcessTranscriptionUseCase.
-     */
     @Query("SELECT * FROM chunks WHERE sessionId = :sessionId AND transcriptionStatus = 'PENDING' ORDER BY chunkIndex ASC")
     suspend fun getPendingChunks(sessionId: Long): List<AudioChunkEntity>
 
-    /**
-     * 🔥 NEW: Updates a chunk's status and transcribed text after the API call.
-     * Required by ProcessTranscriptionUseCase.
-     */
     @Update
     suspend fun updateChunk(chunk: AudioChunkEntity)
 }

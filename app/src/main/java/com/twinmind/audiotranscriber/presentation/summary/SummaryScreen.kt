@@ -13,19 +13,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.twinmind.audiotranscriber.data.repository.SummaryStreamState
 
-// PlaceHolder VM - Must observe the SummaryStreamRepository
-// class SummaryViewModel ...
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SummaryScreen(
     sessionId: Long,
     viewModel: SummaryViewModel = hiltViewModel()
 ) {
-    // Observe the live summary stream state
+
     val streamState by viewModel.streamState.collectAsState()
 
-    // Trigger summary generation on first load if it hasn't completed
     LaunchedEffect(sessionId) {
         viewModel.loadSummary(sessionId)
     }
@@ -49,14 +45,12 @@ fun SummaryScreen(
                     Text("Generating summary...", style = MaterialTheme.typography.titleMedium)
                 }
                 streamState.error != null -> {
-                    // Error state with Retry button
                     SummaryErrorState(
                         errorMessage = streamState.error!!,
                         onRetry = { viewModel.retrySummaryGeneration(sessionId) }
                     )
                 }
                 else -> {
-                    // Display the Summary (Streaming text is displayed immediately)
                     SummaryContent(streamState)
                 }
             }
@@ -66,8 +60,6 @@ fun SummaryScreen(
 
 @Composable
 fun SummaryContent(state: SummaryStreamState) {
-    // Requirement: Summary screen with 4 sections (Title, Summary, Action Items, Key Points)
-    // We use simple string parsing based on the mock API output format.
 
     val text = state.summaryText
     val sections = remember(text) {
@@ -76,7 +68,6 @@ fun SummaryContent(state: SummaryStreamState) {
 
     Column(Modifier.fillMaxWidth()) {
         if (sections.isEmpty()) {
-            // Fallback: show the whole summary as a single section
             Text(
                 "Summary",
                 style = MaterialTheme.typography.titleLarge,

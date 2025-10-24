@@ -15,7 +15,7 @@ object MoshiModule {
     @Singleton
     fun provideMoshi(): Moshi {
         return Moshi.Builder()
-            .add(KotlinJsonAdapterFactory()) // Add this factory in your main Moshi provider!
+            .add(KotlinJsonAdapterFactory())
             .build()
     }
 }

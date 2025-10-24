@@ -1,12 +1,9 @@
 package com.twinmind.audiotranscriber.recording
 
-
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.telephony.TelephonyManager
-
-// Note: This needs to be registered dynamically in the Service and declared in AndroidManifest
 
 class PhoneCallReceiver(
     private val onCallStarted: () -> Unit,
@@ -23,17 +20,15 @@ class PhoneCallReceiver(
         when (state) {
             TelephonyManager.EXTRA_STATE_RINGING,
             TelephonyManager.EXTRA_STATE_OFFHOOK -> {
-                // Incoming or Outgoing call detected
                 if (!isCalling) {
                     isCalling = true
-                    onCallStarted() // Signals the service to pause
+                    onCallStarted()
                 }
             }
             TelephonyManager.EXTRA_STATE_IDLE -> {
-                // Call ended or rejected
                 if (isCalling) {
                     isCalling = false
-                    onCallEnded() // Signals the service to resume
+                    onCallEnded()
                 }
             }
         }

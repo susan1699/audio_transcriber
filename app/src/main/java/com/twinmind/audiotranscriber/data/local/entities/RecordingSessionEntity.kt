@@ -10,7 +10,7 @@ data class RecordingSessionEntity(
     val startTimeMillis: Long,
     val endTimeMillis: Long? = null,
     val durationMillis: Long = 0,
-    val sessionStatus: String, // Maps to SessionStatus enum string
+    val sessionStatus: String,
     val isPaused: Boolean = false,
     val lastChunkIndex: Int = 0,
     val fullTranscript: String? = null

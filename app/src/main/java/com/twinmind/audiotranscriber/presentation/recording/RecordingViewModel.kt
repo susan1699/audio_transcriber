@@ -31,7 +31,7 @@ data class RecordingUiState(
 @HiltViewModel
 class RecordingViewModel @Inject constructor(
     private val statusManager: RecordingStatusManager,
-    @ApplicationContext private val appContext: Context // Needed to send service intents
+    @ApplicationContext private val appContext: Context
 ) : ViewModel() {
 
     // 1. Timer formatter
@@ -41,7 +41,6 @@ class RecordingViewModel @Inject constructor(
         String.format("%02d:%02d", minutes, seconds)
     }
 
-    // 2. Combine all necessary flows into one UiState (Best practice for Compose)
     val uiState = combine(
         statusManager.currentStatus,
         statusManager.currentMessage,
@@ -52,7 +51,7 @@ class RecordingViewModel @Inject constructor(
         val statusText = when (status) {
             SessionStatus.PAUSED_CALL -> "Paused - Phone call"
             SessionStatus.PAUSED_FOCUS_LOSS -> "Paused - Audio focus lost"
-            SessionStatus.RECORDING -> message // Use the message for silent warning
+            SessionStatus.RECORDING -> message
             else -> status.name
         }
 
@@ -71,12 +70,11 @@ class RecordingViewModel @Inject constructor(
         initialValue = RecordingUiState()
     )
 
-    // 3. User Intents (Events)
     fun sendServiceAction(action: RecordingService.Actions) {
         val intent = Intent(appContext, RecordingService::class.java).apply {
             this.action = action.toString()
         }
-        // Use startForegroundService to ensure the service starts immediately
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             appContext.startForegroundService(intent)
         } else {
